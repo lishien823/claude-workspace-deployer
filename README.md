@@ -1,7 +1,7 @@
 # 独立工作台一键自动部署程序（Claude Workspace Deployer）
 
 > **作者**：李诗恩、林琛 · **免费公开版**（免激活、仅限个人非商业使用，严禁收费倒卖）  
-> **当前版本**：`v1.3.8` · **交流与反馈 QQ 群**：`1136328509`  
+> **当前版本**：`v1.3.9` · **交流与反馈 QQ 群**：`1136328509`  
 > **主打体验**：**AI 全自动托管部署** —— 解压后把随包《懒人直接发给AI的话.txt》丢给支持桌面操作的 AI（如带 Computer Use / 桌面操控能力的 Claude、Codex、Antigravity 等），即可自动完成装机、配网、锁墙、排障与四维验收；也完全支持自己点几下网页按钮全程手动完成。
 
 ---
@@ -11,8 +11,9 @@
 与其在日常主力电脑上直接裸开代理、冒着 DNS 泄漏、IPv6 泄漏、后台直连或和本地软件串环境的风险，本工具专门在你的电脑里隔离出一台**纯净独立的 Windows 11 工作台虚拟机**，并做到五层防护与全自动验收：
 
 1. **第一层 · 纯净独立虚拟机隔离**：
-   - Windows 11 专业版 / 企业版自动启用 Hyper-V 无人值守建机；Windows 家庭版或已有空白 Win11 虚拟机（VMware / VirtualBox / Parallels / UTM）直接走「机内直装模式」；Apple Silicon Mac 自动安装并构建 UTM 虚拟机。
+   - Windows 10/11 专业版 / 企业版自动启用 Hyper-V 无人值守建机；Windows 家庭版或已有空白 Win11 虚拟机（VMware / VirtualBox / Parallels / UTM）直接走「机内直装模式」；Apple Silicon Mac 自动安装并构建 UTM 虚拟机。
    - **绝不触碰你装有日常软件的旧虚拟机**，也不会破坏宿主机的正常上网。
+   - 建机灌盘前自动拦截主板 BIOS 硬件虚拟化未开及 Windows 监控引导开关关闭（支持一键修复并重启），免得白等几分钟才发现开不了机。
 2. **第二层 · 宿主机代理和平共存**：
    - 不强迫部署期间关闭宿主机代理；部署与验网时自动注入临时 `/32` 物理网关避让路由，宿主机与虚拟机各走各路互不干扰。
 3. **第三层 · 机内强制全流量收口（Mihomo `gvisor` TUN + `strict-route`）**：
@@ -42,14 +43,14 @@
 
 | 你的电脑环境 | 下载哪个包 | 说明 |
 | --- | --- | --- |
-| **Windows 10/11 专业版 / 企业版（x64）** | `Claude-Workspace-Deployer-v1.3.8-Windows-x64.zip` | 物理机自动开 Hyper-V 建机，或在 x64 空白虚拟机里直接运行 |
-| **Windows 11 ARM64（或 Mac 里的 ARM64 虚拟机）** | `Claude-Workspace-Deployer-v1.3.8-Windows-ARM64.zip` | 拖入已有 ARM64 Win11 虚拟机桌面后以管理员身份运行 |
-| **苹果 M1 / M2 / M3 / M4 芯片 Mac** | `Claude-Workspace-Deployer-v1.3.8-macOS-AppleSilicon.zip` | 内含 `Claude工作台Mac安装助手.app`，自动装 UTM 并内嵌最新 ARM64 机内直装包 |
-| **一站式全平台合集** | `Claude-Workspace-Deployer-v1.3.8-完整发布包.zip` | 含上述全部平台包、说明文档与 AI 托管排障手册 |
+| **Windows 10/11 专业版 / 企业版（x64）** | `Claude-Workspace-Deployer-v1.3.9-Windows-x64.zip` | 物理机自动开 Hyper-V 建机，或在 x64 空白虚拟机里直接运行 |
+| **Windows 11 ARM64（或 Mac 里的 ARM64 虚拟机）** | `Claude-Workspace-Deployer-v1.3.9-Windows-ARM64.zip` | 拖入已有 ARM64 Win11 虚拟机桌面后以管理员身份运行 |
+| **苹果 M1 / M2 / M3 / M4 芯片 Mac** | `Claude-Workspace-Deployer-v1.3.9-macOS-AppleSilicon.zip` | 内含 `Claude工作台Mac安装助手.app`，自动装 UTM 并内嵌最新 ARM64 机内直装包 |
+| **一站式全平台合集** | `Claude-Workspace-Deployer-v1.3.9-完整发布包.zip` | 含上述全部平台包、说明文档与 AI 托管排障手册 |
 
 ### 核验 SHA256（Windows PowerShell 示例）
 ```powershell
-Get-FileHash .\Claude-Workspace-Deployer-v1.3.8-Windows-x64.zip -Algorithm SHA256
+Get-FileHash .\Claude-Workspace-Deployer-v1.3.9-Windows-x64.zip -Algorithm SHA256
 ```
 
 ---
@@ -70,7 +71,7 @@ Get-FileHash .\Claude-Workspace-Deployer-v1.3.8-Windows-x64.zip -Algorithm SHA25
 
 ## 五、高频日常使用须知
 
-- **装完关机后，下次怎么重新打开虚拟电脑？**  
+- **装完关机后，下次怎么重新打开这台 Hyper-V 虚拟电脑？**  
   右键以管理员身份运行部署器点第 4 步【打开虚拟机桌面窗口 (vmconnect)】，或在开始菜单搜索 **Hyper-V 管理器**（建议固定到任务栏）→ 双击你的工作台虚拟机即可。
 - **虚拟机里怎么用语音 / 麦克风？**  
   部署完成后日常使用时，在虚拟机连接窗口开启 **「增强会话」** → 点 **显示选项 → 本地资源 → 远程音频 → 设置**，手动勾选 **「在此计算机上播放」** 与 **「从此计算机进行录制」**（默认不开启录音）。
