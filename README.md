@@ -1,7 +1,7 @@
 # 独立工作台一键自动部署程序（Claude Workspace Deployer）
 
 > **作者**：李诗恩、林琛 · **免费公开版**（免激活、仅限个人非商业使用，严禁收费倒卖）  
-> **当前版本**：`v1.3.9` · **交流与反馈 QQ 群**：`1136328509`  
+> **当前版本**：`v1.3.10` · **交流与反馈 QQ 群**：`1136328509`  
 > **主打体验**：**AI 全自动托管部署** —— 解压后把随包《懒人直接发给AI的话.txt》丢给支持桌面操作的 AI（如带 Computer Use / 桌面操控能力的 Claude、Codex、Antigravity 等），即可自动完成装机、配网、锁墙、排障与四维验收；也完全支持自己点几下网页按钮全程手动完成。
 
 ---
@@ -13,11 +13,11 @@
 1. **第一层 · 纯净独立虚拟机隔离**：
    - Windows 10/11 专业版 / 企业版自动启用 Hyper-V 无人值守建机；Windows 家庭版或已有空白 Win11 虚拟机（VMware / VirtualBox / Parallels / UTM）直接走「机内直装模式」；Apple Silicon Mac 自动安装并构建 UTM 虚拟机。
    - **绝不触碰你装有日常软件的旧虚拟机**，也不会破坏宿主机的正常上网。
-   - 建机灌盘前自动拦截主板 BIOS 硬件虚拟化未开及 Windows 监控引导开关关闭（支持一键修复并重启），免得白等几分钟才发现开不了机。
+   - 建机灌盘前自动拦截主板 BIOS 硬件虚拟化未开、系统监控引导开关关闭及核心驱动异常（支持一键修复并重启，且兼容 Hypervisor 已运行时部分主板的只读误报；同步识别残留模拟器内核驱动）。
 2. **第二层 · 宿主机代理和平共存**：
    - 不强迫部署期间关闭宿主机代理；部署与验网时自动注入临时 `/32` 物理网关避让路由，宿主机与虚拟机各走各路互不干扰。
 3. **第三层 · 机内强制全流量收口（Mihomo `gvisor` TUN + `strict-route`）**：
-   - 虚拟机内自动安装并配置 Clash Verge Rev 核心服务，自动锁定配置为 `Claude-Locked-Exit`，支持机场订阅、Clash YAML、多跳链式家宽、单条静态代理（HTTP / SOCKS5）及 Hysteria2 端口跳跃。
+   - 虚拟机内自动安装并配置 Clash Verge Rev 核心服务，自动锁定配置为 `Claude-Locked-Exit`，支持机场订阅、Clash YAML、多跳链式家宽、单条静态代理（兼容 `IP:端口:账号:密码`、`HTTPS:`/`HTTP/HTTPS:`/`SOCKS5:` 前缀及标准 URI）及 Hysteria2 端口跳跃。
 4. **第四层 · Windows 防火墙默认全阻断（Kill-Switch）+ 防回弹巡检**：
    - 域 / 专用 / 公用三模式出站全部锁死 `Block`，仅精准放行第一跳代理服务器 IP 与端口，禁用虚拟机物理网卡 IPv6；
    - 即使代理内核意外崩溃或被手动关闭，虚拟机也会彻底断网不走真实 IP；并内置登录三波次 + 每 10 分钟轻巡检，自动收窄微软商店/Copilot 后台重建的绕过规则。
@@ -43,14 +43,14 @@
 
 | 你的电脑环境 | 下载哪个包 | 说明 |
 | --- | --- | --- |
-| **Windows 10/11 专业版 / 企业版（x64）** | `Claude-Workspace-Deployer-v1.3.9-Windows-x64.zip` | 物理机自动开 Hyper-V 建机，或在 x64 空白虚拟机里直接运行 |
-| **Windows 11 ARM64（或 Mac 里的 ARM64 虚拟机）** | `Claude-Workspace-Deployer-v1.3.9-Windows-ARM64.zip` | 拖入已有 ARM64 Win11 虚拟机桌面后以管理员身份运行 |
-| **苹果 M1 / M2 / M3 / M4 芯片 Mac** | `Claude-Workspace-Deployer-v1.3.9-macOS-AppleSilicon.zip` | 内含 `Claude工作台Mac安装助手.app`，自动装 UTM 并内嵌最新 ARM64 机内直装包 |
-| **一站式全平台合集** | `Claude-Workspace-Deployer-v1.3.9-完整发布包.zip` | 含上述全部平台包、说明文档与 AI 托管排障手册 |
+| **Windows 10/11 专业版 / 企业版（x64）** | `Claude-Workspace-Deployer-v1.3.10-Windows-x64.zip` | 物理机自动开 Hyper-V 建机，或在 x64 空白虚拟机里直接运行 |
+| **Windows 11 ARM64（或 Mac 里的 ARM64 虚拟机）** | `Claude-Workspace-Deployer-v1.3.10-Windows-ARM64.zip` | 拖入已有 ARM64 Win11 虚拟机桌面后以管理员身份运行 |
+| **苹果 M1 / M2 / M3 / M4 芯片 Mac** | `Claude-Workspace-Deployer-v1.3.10-macOS-AppleSilicon.zip` | 内含 `Claude工作台Mac安装助手.app`，自动装 UTM 并内嵌最新 ARM64 机内直装包 |
+| **一站式全平台合集** | `Claude-Workspace-Deployer-v1.3.10-完整发布包.zip` | 含上述全部平台包、说明文档与 AI 托管排障手册 |
 
 ### 核验 SHA256（Windows PowerShell 示例）
 ```powershell
-Get-FileHash .\Claude-Workspace-Deployer-v1.3.9-Windows-x64.zip -Algorithm SHA256
+Get-FileHash .\Claude-Workspace-Deployer-v1.3.10-Windows-x64.zip -Algorithm SHA256
 ```
 
 ---
