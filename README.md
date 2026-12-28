@@ -1,7 +1,7 @@
 # 独立工作台一键自动部署程序（Claude Workspace Deployer）
 
 > **作者**：李诗恩、林琛 · **免费公开版**（免激活、仅限个人非商业使用，严禁收费倒卖）  
-> **当前版本**：`v1.3.10` · **交流与反馈 QQ 群**：`1136328509`  
+> **当前版本**：`v1.3.11` · **交流与反馈 QQ 群**：`1126802376`  
 > **主打体验**：**AI 全自动托管部署** —— 解压后把随包《懒人直接发给AI的话.txt》丢给支持桌面操作的 AI（如带 Computer Use / 桌面操控能力的 Claude、Codex、Antigravity 等），即可自动完成装机、配网、锁墙、排障与四维验收；也完全支持自己点几下网页按钮全程手动完成。
 
 ---
@@ -10,19 +10,19 @@
 
 与其在日常主力电脑上直接裸开代理、冒着 DNS 泄漏、IPv6 泄漏、后台直连或和本地软件串环境的风险，本工具专门在你的电脑里隔离出一台**纯净独立的 Windows 11 工作台虚拟机**，并做到五层防护与全自动验收：
 
-1. **第一层 · 纯净独立虚拟机隔离**：
-   - Windows 10/11 专业版 / 企业版自动启用 Hyper-V 无人值守建机；Windows 家庭版或已有空白 Win11 虚拟机（VMware / VirtualBox / Parallels / UTM）直接走「机内直装模式」；Apple Silicon Mac 自动安装并构建 UTM 虚拟机。
+1. **第一层 · 纯净独立虚拟机隔离 + 建机下载并行提速**：
+   - Windows 10/11 专业版 / 企业版自动启用 Hyper-V 无人值守建机，且**宿主机后台多包并发下载与 Win11 灌盘同步并行**，省去整段串行等待；Windows 家庭版或已有空白 Win11 虚拟机（VMware / VirtualBox / Parallels / UTM）直接走「机内直装模式」；Apple Silicon Mac 自动安装并构建 UTM 虚拟机。
    - **绝不触碰你装有日常软件的旧虚拟机**，也不会破坏宿主机的正常上网。
-   - 建机灌盘前自动拦截主板 BIOS 硬件虚拟化未开、系统监控引导开关关闭及核心驱动异常（支持一键修复并重启，且兼容 Hypervisor 已运行时部分主板的只读误报；同步识别残留模拟器内核驱动）。
+   - 建机灌盘前自动拦截主板 BIOS 硬件虚拟化未开、系统监控引导开关关闭及核心驱动异常（支持一键修复并重启，兼容 Hypervisor 已运行时微星 AMD 等主板的只读误报；同步识别 `Ld9BoxSup`、`MuMuVMMDrv` 等隐藏模拟器内核驱动）。
 2. **第二层 · 宿主机代理和平共存**：
    - 不强迫部署期间关闭宿主机代理；部署与验网时自动注入临时 `/32` 物理网关避让路由，宿主机与虚拟机各走各路互不干扰。
 3. **第三层 · 机内强制全流量收口（Mihomo `gvisor` TUN + `strict-route`）**：
-   - 虚拟机内自动安装并配置 Clash Verge Rev 核心服务，自动锁定配置为 `Claude-Locked-Exit`，支持机场订阅、Clash YAML、多跳链式家宽、单条静态代理（兼容 `IP:端口:账号:密码`、`HTTPS:`/`HTTP/HTTPS:`/`SOCKS5:` 前缀及标准 URI）及 Hysteria2 端口跳跃。
+   - 虚拟机内自动安装并配置 Clash Verge Rev 核心服务（**自动同步官方 `v2.x` 最新正式版并校验 GitHub 原生 SHA-256**，支持本地/远端 `manifest.json` 控版、严校 SHA-256 的镜像加速兜底以及程序旁 `offline-packages\` 离线包秒复用），自动锁定配置为 `Claude-Locked-Exit`，支持机场订阅、Clash YAML、多跳链式家宽、单条静态代理（兼容 `IP:端口:账号:密码`、`HTTPS:`/`HTTP/HTTPS:`/`SOCKS5:` 前缀及标准 URI）及 Hysteria2 端口跳跃。
 4. **第四层 · Windows 防火墙默认全阻断（Kill-Switch）+ 防回弹巡检**：
    - 域 / 专用 / 公用三模式出站全部锁死 `Block`，仅精准放行第一跳代理服务器 IP 与端口，禁用虚拟机物理网卡 IPv6；
    - 即使代理内核意外崩溃或被手动关闭，虚拟机也会彻底断网不走真实 IP；并内置登录三波次 + 每 10 分钟轻巡检，自动收窄微软商店/Copilot 后台重建的绕过规则。
-5. **第五层 · 地区时区对齐 + 四维实测验收**：
-   - 按目标出口 IP 自动对齐虚拟机时区与区域设置（保留简体中文界面与输入法），支持一键安装 AdsPower Global 与 Claude Desktop，并内置 **四维实测验收（配置锁死 / 国内国际与目标站三点出口一致 / DNS 与零直连核查 / 断核阻断与自恢复实测）**，可一键导出脱敏《验收记录.md》方便复盘排障。
+5. **第五层 · 地区时区对齐 + 最新客户端自动追新 + 四维实测验收**：
+   - 按目标出口 IP 自动对齐虚拟机时区与区域设置（保留简体中文界面与输入法），自动拉取官方最新版 **AdsPower Global**（强校 `SUNFLOWER` 数字签名）与可选 **Claude Desktop**，并内置 **四维实测验收（配置锁死 / 国内国际与目标站三点出口一致 / DNS 与零直连核查 / 断核阻断与自恢复实测）**，可一键导出脱敏《验收记录.md》方便复盘排障。
 
 ---
 
@@ -43,14 +43,14 @@
 
 | 你的电脑环境 | 下载哪个包 | 说明 |
 | --- | --- | --- |
-| **Windows 10/11 专业版 / 企业版（x64）** | `Claude-Workspace-Deployer-v1.3.10-Windows-x64.zip` | 物理机自动开 Hyper-V 建机，或在 x64 空白虚拟机里直接运行 |
-| **Windows 11 ARM64（或 Mac 里的 ARM64 虚拟机）** | `Claude-Workspace-Deployer-v1.3.10-Windows-ARM64.zip` | 拖入已有 ARM64 Win11 虚拟机桌面后以管理员身份运行 |
-| **苹果 M1 / M2 / M3 / M4 芯片 Mac** | `Claude-Workspace-Deployer-v1.3.10-macOS-AppleSilicon.zip` | 内含 `Claude工作台Mac安装助手.app`，自动装 UTM 并内嵌最新 ARM64 机内直装包 |
-| **一站式全平台合集** | `Claude-Workspace-Deployer-v1.3.10-完整发布包.zip` | 含上述全部平台包、说明文档与 AI 托管排障手册 |
+| **Windows 10/11 专业版 / 企业版（x64）** | `Claude-Workspace-Deployer-v1.3.11-Windows-x64.zip` | 物理机自动开 Hyper-V 建机（建机与下载并行），或在 x64 空白虚拟机里直接运行 |
+| **Windows 11 ARM64（或 Mac 里的 ARM64 虚拟机）** | `Claude-Workspace-Deployer-v1.3.11-Windows-ARM64.zip` | 拖入已有 ARM64 Win11 虚拟机桌面后以管理员身份运行 |
+| **苹果 M1 / M2 / M3 / M4 芯片 Mac** | `Claude-Workspace-Deployer-v1.3.11-macOS-AppleSilicon.zip` | 内含 `Claude工作台Mac安装助手.app`，自动装 UTM 并内嵌最新 ARM64 机内直装包 |
+| **一站式全平台合集** | `Claude-Workspace-Deployer-v1.3.11-完整发布包.zip` | 含上述全部平台包、说明文档、动态版本清单模板与 AI 托管排障手册 |
 
 ### 核验 SHA256（Windows PowerShell 示例）
 ```powershell
-Get-FileHash .\Claude-Workspace-Deployer-v1.3.10-Windows-x64.zip -Algorithm SHA256
+Get-FileHash .\Claude-Workspace-Deployer-v1.3.11-Windows-x64.zip -Algorithm SHA256
 ```
 
 ---
@@ -64,7 +64,7 @@ Get-FileHash .\Claude-Workspace-Deployer-v1.3.10-Windows-x64.zip -Algorithm SHA2
 
 ### 方式 B：自己动手三步走
 1. 右键 `Claude-AutoDeploy-Windows-x64.exe` 选择 **「以管理员身份运行」**（切勿关闭黑色控制台窗口，最小化即可）；
-2. 浏览器自动打开本地控制台后，按页面 **第 1 步预检 → 第 2 步粘贴代理并保存 → 第 3 步一键全部执行**；
+2. 浏览器自动打开本地控制台后，按页面 **第 1 步预检 → 第 2 步粘贴代理并保存 → 第 3 步一键全部执行**（如需零下载秒装，可提前把官方安装包放进程序同目录的 `offline-packages\` 文件夹）；
 3. 完成后跑一遍 **第 4 步四维验收**，全绿即可点【打开虚拟机桌面窗口 (vmconnect)】进入纯净工作台。
 
 ---
@@ -73,6 +73,8 @@ Get-FileHash .\Claude-Workspace-Deployer-v1.3.10-Windows-x64.zip -Algorithm SHA2
 
 - **装完关机后，下次怎么重新打开这台 Hyper-V 虚拟电脑？**  
   右键以管理员身份运行部署器点第 4 步【打开虚拟机桌面窗口 (vmconnect)】，或在开始菜单搜索 **Hyper-V 管理器**（建议固定到任务栏）→ 双击你的工作台虚拟机即可。
+- **虚拟机里出现“主机有网、虚拟机超时/169.254 断网”怎么办？**  
+  先确认宿主机代理未开启 TUN 虚拟网卡模式，随后在宿主机打开部署器点第 1 步 **【切换备用虚拟网络（ClaudeNAT）】**（绕开微软自带 `Default Switch` 假死转发），切完即可恢复。
 - **虚拟机里怎么用语音 / 麦克风？**  
   部署完成后日常使用时，在虚拟机连接窗口开启 **「增强会话」** → 点 **显示选项 → 本地资源 → 远程音频 → 设置**，手动勾选 **「在此计算机上播放」** 与 **「从此计算机进行录制」**（默认不开启录音）。
 - **想修改虚拟机开机密码怎么办？**  
@@ -86,4 +88,4 @@ Get-FileHash .\Claude-Workspace-Deployer-v1.3.10-Windows-x64.zip -Algorithm SHA2
 
 - 本项目仅发布编译后的免费公开版与使用排障文档，**暂不开放源代码**。
 - **免费分享，严禁任何形式的倒卖、打包收费或二次加壳分发**；如果你是花钱买的，请立即申请退款。
-- 遇到问题请先在控制台底部点 **【导出脱敏排障报告 (验收记录.md)】**，把报告发给 AI 或交流群 **`1136328509`** 即可快速定位。
+- 遇到问题请先在控制台底部点 **【导出脱敏排障报告 (验收记录.md)】**，把报告发给 AI 或交流群 **`1126802376`** 即可快速定位。
